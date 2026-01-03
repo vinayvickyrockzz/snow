@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="par_dashboard_canvas">
+    <par_dashboard_canvas action="INSERT_OR_UPDATE">
+        <dashboard display_value="demo app Requests">485d3d54c35e3a106ebcbd73e40131a0</dashboard>
+        <dashboard_tab/>
+        <layout>[]</layout>
+        <sys_class_name>par_dashboard_canvas</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-03 17:08:23</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>885d3d54c35e3a106ebcbd73e40131b9</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name/>
+        <sys_overrides/>
+        <sys_package display_value="demo app" source="x_1309020_demo_app">434db954c35e3a106ebcbd73e4013171</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="demo app">434db954c35e3a106ebcbd73e4013171</sys_scope>
+        <sys_update_name>par_dashboard_canvas_885d3d54c35e3a106ebcbd73e40131b9</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-03 17:08:23</sys_updated_on>
+    </par_dashboard_canvas>
+</record_update>
