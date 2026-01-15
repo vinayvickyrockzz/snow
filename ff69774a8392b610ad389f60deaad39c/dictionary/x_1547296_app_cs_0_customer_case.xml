@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?><database>
+    <element db_object_id="b4a93f4a8392b610ad389f60deaad367" extends="task" label="Customer Case" max_length="40" name="x_1547296_app_cs_0_customer_case" type="collection">
+        <element label="Issue Description" max_length="40" name="issue_description" type="string"/>
+        <element label="Major Issue " max_length="32" name="major_issue" reference="x_1547296_major_0_major_issue" type="reference"/>
+        <element choice="3" label="Status" max_length="40" name="status" type="choice">
+            <choice>
+                <element inactive_on_update="false" label="Open" sequence="0" value="open"/>
+                <element inactive_on_update="false" label="Resolved" sequence="2" value="resolved"/>
+                <element inactive_on_update="false" label="In Progress" sequence="1" value="in_progress"/>
+            </choice>
+        </element>
+        <element label="Customer Name" max_length="40" name="customer_name" type="string"/>
+    </element>
+</database>

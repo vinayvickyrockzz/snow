@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+  var c = this;
+  
+if (c.data.json) {
+    c.data.rows = JSON.parse(c.data.json);
+  }
+	
+
+};]]></client_script>
+        <controller_as>c</controller_as>
+        <css>
+.my-cases-widget .pagination-controls {
+  margin-top: 10px;
+}
+.my-cases-widget .label {
+  display: inline-block;
+  min-width: 90px;
+  text-align: center;
+}
+.pagination-controls {
+  margin-top: 20px;      /* gap above controls */
+  text-align: center;    /* center align */
+}
+
+.pagination-controls button {
+  margin: 0 10px;        /* spacing between buttons */
+}</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>my_cases</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>My Cases</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function() {
+  // Initialize an array
+  var cases = [];
+
+  var gr = new GlideRecord("x_1547296_app_cs_0_customer_case");
+  gr.addQuery("opened_by", gs.getUserID()); // filter by logged-in user
+  gr.orderByDesc("sys_created_on");
+  gr.query();
+
+  while (gr.next()) {
+    cases.push({
+      sys_id: gr.getUniqueValue(),
+      number: gr.getValue("number"),
+      customer_name: gr.getValue("customer_name"),
+      issue_description: gr.getValue("issue_description"),
+      status: gr.getValue("status"),
+      created_on: gr.getDisplayValue("sys_created_on")
+    });
+  }
+
+  // Return JSON string
+  data.json = JSON.stringify(cases);
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-09 13:03:15</sys_created_on>
+        <sys_id>b91e37c283d2b610ad389f60deaad300</sys_id>
+        <sys_mod_count>10</sys_mod_count>
+        <sys_name>My Cases</sys_name>
+        <sys_package display_value="app csm portal" source="x_1547296_app_cs_0">ff69774a8392b610ad389f60deaad39c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="app csm portal">ff69774a8392b610ad389f60deaad39c</sys_scope>
+        <sys_update_name>sp_widget_b91e37c283d2b610ad389f60deaad300</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-10 07:50:23</sys_updated_on>
+        <template><![CDATA[<div class="table-responsive">
+  <h3 class="form-title">My Cases</h3>
+  <table class="table table-striped">
+    
+    <thead>
+      <tr>
+        <th>Number</th>
+        <th>Customer Name</th>
+        <th>Issue Description</th>
+        <th>Status</th>
+        <th>Created On</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr ng-repeat="row in c.data.rows">
+        <td>
+          <a ng-href="?id=form&table=x_1547296_app_cs_0_customer_case&sys_id={{row.sys_id}}">
+            {{row.number}}
+          </a>
+        </td>
+        <td>{{row.customer_name}}</td>
+        <td>{{row.issue_description}}</td>
+        <td>{{row.status}}</td>
+        <td>{{row.created_on}}</td>
+      </tr>
+      <tr ng-if="!c.data.rows || !c.data.rows.length">
+        <td colspan="5" class="text-muted">No cases found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>]]></template>
+    </sp_widget>
+</record_update>

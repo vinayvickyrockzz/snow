@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[api.controller=function() {
+  /* widget controller */
+   c.server.update({
+        action: "submit",
+        customer_name: c.data.customer_name,
+        issue_description: c.data.issue_description,
+        status: c.data.status
+    }).then(function (response) {
+        if (response.data.response.success) {
+            c.successMsg = "Case created successfully";
+            c.errorMsg = "";
+        } else {
+            c.errorMsg = "Error submitting case. Please try again.";
+        }
+    });
+  
+
+
+};
+
+
+
+
+		
+		
+		]]></client_script>
+        <controller_as>c</controller_as>
+        <css>.case-form {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: #f9f9f9;
+}
+
+.case-form .form-group {
+  margin-bottom: 15px;
+}
+
+.case-form label {
+  font-weight: bold;
+}
+
+.case-form .btn-primary {
+  background-color: #0078d7;
+  border-color: #0078d7;
+  margin-top: 20px;
+}
+
+</css>
+        <data_table>sp_instance</data_table>
+        <demo_data/>
+        <description/>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>case_submission_form</id>
+        <internal>false</internal>
+        <link><![CDATA[function link(scope, element, attrs, controller) {
+  
+}]]></link>
+        <name>Case Submission Form</name>
+        <option_schema/>
+        <public>false</public>
+        <roles/>
+        <script><![CDATA[(function () {
+
+    // Listen for form submission from client
+    if (input && input.action === "submit") {
+
+        data.response = {
+            success: false,
+            message: "",
+            sys_id: "",
+            summary: {}
+        };
+
+        try {
+            // Prepare a new record
+            var gr = new GlideRecord('x_1547296_app_cs_0_customer_case');
+            gr.initialize();
+
+            // Map form inputs to table fields
+            gr.customer_name     = input.customer_name;
+            gr.issue_description = input.issue_description;
+            gr.status            = input.status;
+
+            // Track the submitter (admin user)
+            gr.opened_by = gs.getUserID();
+
+            // Insert the record
+            var sysId = gr.insert();
+
+            if (sysId) {
+                data.response.success = true;
+                data.response.sys_id = sysId;
+                data.response.message = "Case submitted successfully";
+
+                data.response.summary = {
+                    customer_name: input.customer_name,
+                    issue_description: input.issue_description,
+                    status: input.status
+                };
+            } else {
+                data.response.message = "Record insert failed";
+                gs.error("Customer case insert returned null sys_id");
+            }
+
+        } catch (e) {
+            gs.error("Widget submit error: " + e.message);
+            data.response.message = "Server error while submitting case";
+        }
+    }
+
+})();
+]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-09 12:48:58</sys_created_on>
+        <sys_id>694b7f4e8392b610ad389f60deaad32c</sys_id>
+        <sys_mod_count>25</sys_mod_count>
+        <sys_name>Case Submission Form</sys_name>
+        <sys_package display_value="app csm portal" source="x_1547296_app_cs_0">ff69774a8392b610ad389f60deaad39c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="app csm portal">ff69774a8392b610ad389f60deaad39c</sys_scope>
+        <sys_update_name>sp_widget_694b7f4e8392b610ad389f60deaad32c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-10 06:57:53</sys_updated_on>
+        <template><![CDATA[<div class="case-form">
+  <h3 class="form-title">Case Submission Form</h3>
+
+  <form ng-submit="c.submitCase()">
+    <!-- Customer Name -->
+    <div class="form-group">
+      <label>Customer Name</label>
+      <input type="text" ng-model="c.data.customer_name" class="form-control" required />
+    </div>
+
+    <!-- Issue Description -->
+    <div class="form-group">
+      <label>Issue Description</label>
+      <textarea ng-model="c.data.issue_description" class="form-control" required></textarea>
+    </div>
+
+    <!-- Status -->
+    <div class="form-group">
+      <label>Status</label>
+      <select ng-model="c.data.status" class="form-control" ng-init="c.data.status='Open'">
+        <option value="Open">Open</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+    </div>
+
+    <!-- File Attachments -->
+    <sp-attachment-list field="attachments"
+                        table="x_1547296_app_cs_0_customer_case"
+                        sys_id="{{c.data.sys_id}}">
+    </sp-attachment-list>
+
+    <!-- Submit Button -->
+    <div class="form-group mt-3">
+      <button type="submit" class="btn btn-primary">Submit Case</button>
+    </div>
+  </form>
+
+  <!-- Success / Error Messages -->
+  <div ng-if="c.success" class="alert alert-success mt-3">
+    Case submitted successfully!
+  </div>
+  <div ng-if="c.error" class="alert alert-danger mt-3">
+    Error submitting case. Please try again.
+  </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_user_role">
+    <sys_user_role action="INSERT_OR_UPDATE">
+        <assignable_by/>
+        <can_delegate>true</can_delegate>
+        <description>Default admin role</description>
+        <elevated_privilege>false</elevated_privilege>
+        <federated_id>5HQxB7m0P6LFWHUOFHI0YHkBDB59sRVUalpy8TfS9U8=</federated_id>
+        <grantable>true</grantable>
+        <includes_roles/>
+        <name>x_1547296_app_cs_0.admin</name>
+        <scoped_admin>false</scoped_admin>
+        <suffix>admin</suffix>
+        <sys_class_name>sys_user_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-01-09 12:40:03</sys_created_on>
+        <sys_id>3769774a8392b610ad389f60deaad3c2</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_1547296_app_cs_0.admin</sys_name>
+        <sys_package display_value="app csm portal" source="x_1547296_app_cs_0">ff69774a8392b610ad389f60deaad39c</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="app csm portal">ff69774a8392b610ad389f60deaad39c</sys_scope>
+        <sys_update_name>sys_user_role_3769774a8392b610ad389f60deaad3c2</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-01-09 12:40:03</sys_updated_on>
+    </sys_user_role>
+</record_update>
